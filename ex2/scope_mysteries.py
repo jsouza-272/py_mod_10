@@ -27,7 +27,6 @@ def memory_vault() -> dict[str, callable]:
     vault = {}
 
     def store(key: str, value: str) -> None:
-        nonlocal vault
         vault.update({key: value})
 
     def recall(key: str) -> str:

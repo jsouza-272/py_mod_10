@@ -19,7 +19,7 @@ def mage_stats(mages: list[dict]) -> dict:
 
     return {'max_power': max_power.get('power'),
             'min_power': min_power.get('power'),
-            'avg_power': avg_power}
+            'avg_power': f'{avg_power:.2f}'}
 
 
 if __name__ == "__main__":

@@ -39,7 +39,7 @@ def spell_dispatcher() -> callable:
 
     @dispatch.register
     def _(spell: list) -> list:
-        return spell
+        return f'multi-cast {spell}'
 
     return dispatch
 
@@ -49,16 +49,11 @@ if __name__ == "__main__":
     operations = ['add', 'multiply', 'max', 'min']
     fibonacci_tests = [19, 13, 10]
 
-    # print(spell_reducer(spell_powers, operations[3]))
+    print('\nTesting spell reducer...')
+    print('Sum:', spell_reducer(spell_powers, operations[0]))
+    print('Product:', spell_reducer(spell_powers, operations[1]))
+    print('Max:', spell_reducer(spell_powers, operations[2]))
 
-    # def base_spell(power: int, element: str, target: str) -> str:
-    #     return f"{target} was enchanted with {element} (+{power} power)"
-
-    # enchants = partial_enchanter(base_spell)
-    # print(enchants['fire_enchant'](target='Sword'))
-    # print(enchants['ice_enchant'](target='Sword'))
-    # print(enchants['lightning_enchant'](target='Sword'))
-
-    # print(memoized_fibonacci(10))
-    test = spell_dispatcher()
-    print(test(['ola', 102, 'akjdh', 'kjashd']))
+    print('\nTesting memoized fibonacci...')
+    print('Fib(10):', memoized_fibonacci(n=10))
+    print('Fib(15):', memoized_fibonacci(n=15))
